@@ -1,0 +1,31 @@
+<div>
+  <h2>{{ isEdit ? 'Edit Task' : 'New Task' }}</h2>
+
+  <form>
+    <label>Name</label>
+    <input [(ngModel)]="task.name" name="taskName" />
+
+    <label>Description</label>
+    <input [(ngModel)]="task.description" name="Desc" />
+
+    <label>Due By</label>
+    <input [(ngModel)]="task.dueBy" name="dueBy" />
+
+    <label>Priority</label>
+    <select name="priority">
+      @for (item of priorityOptions; track item) {
+        <option [value]="item">{{ item }}</option>
+      }
+    </select>
+
+    <label>Status</label>
+    <select [(ngModel)]="task.status" name="status">
+      <option *ngFor="let item of statusOptions" [value]="item">{{ item }}</option>
+    </select>
+
+    <div>
+      <button (click)="saveTask()">Save</button>
+      <button (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>

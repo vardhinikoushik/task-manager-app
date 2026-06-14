@@ -1,0 +1,42 @@
+<div class="taskList">
+  <h2>Tasks</h2>
+
+  @if (errorMsg.length > 0) {
+    <div class="error">{{ errorMsg }}</div>
+  }
+
+  <div>
+    <button (click)="newTask()">New Task</button>
+  </div>
+  @if (tasks.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Due By</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of tasks; track t.id) {
+          <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.name }}</td>
+            <td>{{ t.description }}</td>
+            <td>{{ t.dueBy }}</td>
+            <td>{{ t.priority }}</td>
+            <td>{{ t.status }}</td>
+            <td>
+              <button (click)="editTask(t.id)">Edit</button>
+              <button (click)="deleteTask(t.id)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

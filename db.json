@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Fix login bug",
+      "description": "Users are unable to login with Google SSO",
+      "dueBy": "2024-12-01",
+      "status": "todo",
+      "priority": "high"
+    },
+    {
+      "id": 2,
+      "name": "Write unit tests",
+      "description": "Cover the payment service with unit tests",
+      "dueBy": "2024-12-10",
+      "status": "inprogress",
+      "priority": "medium"
+    },
+    {
+      "id": 3,
+      "name": "Deploy to staging",
+      "description": "Deploy latest build to staging environment",
+      "dueBy": "2024-12-15",
+      "status": "done",
+      "priority": "low"
+    }
+  ]
+}
